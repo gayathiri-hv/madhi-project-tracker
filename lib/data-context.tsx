@@ -16,6 +16,7 @@ interface DataContextValue {
   setProjectFilter: (filter: ProjectFilter) => void
   filteredTasks: Task[]
   uploadFile: (buffer: ArrayBuffer) => UploadResult
+  loadSampleData: (sampleData: ProjectData) => void
   clearData: () => void
 }
 
@@ -43,6 +44,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
     return { taskCount: tasks.length, warnings }
   }, [])
 
+  const loadSampleData = useCallback((sample: ProjectData) => {
+    const projectData: ProjectData = {
+      ...sample,
+      uploadedAt: new Date().toISOString(),
+    }
+    setData(projectData)
+    saveData(projectData)
+  }, [])
+
   const clearDataHandler = useCallback(() => {
     setData(null)
     clearStorage()
@@ -61,9 +71,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
       setProjectFilter,
       filteredTasks,
       uploadFile,
+      loadSampleData,
       clearData: clearDataHandler,
     }),
-    [data, projectFilter, filteredTasks, uploadFile, clearDataHandler]
+    [data, projectFilter, filteredTasks, uploadFile, loadSampleData, clearDataHandler]
   )
 
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>

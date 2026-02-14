@@ -81,7 +81,7 @@ export default function KanbanPage() {
         <p className="text-muted-foreground">
           No data uploaded yet.{" "}
           <Link href="/upload" className="underline" style={{ color: "#FDB913" }}>
-            Upload a project file
+            Upload a file or load sample data
           </Link>{" "}
           to get started.
         </p>

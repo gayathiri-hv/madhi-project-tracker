@@ -1,9 +1,10 @@
 "use client"
 
 import { useRef, useState, useCallback } from "react"
-import { Upload, FileSpreadsheet, AlertTriangle, CheckCircle2, Trash2, Download } from "lucide-react"
+import { Upload, FileSpreadsheet, AlertTriangle, CheckCircle2, Trash2, Download, Database } from "lucide-react"
 import * as XLSX from "xlsx"
 import { useData } from "@/lib/data-context"
+import { sampleData } from "@/lib/sample-data"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -25,7 +26,7 @@ interface UploadResultState {
 }
 
 export default function UploadPage() {
-  const { data, uploadFile, clearData } = useData()
+  const { data, uploadFile, loadSampleData, clearData } = useData()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [isDragOver, setIsDragOver] = useState(false)
   const [uploadResult, setUploadResult] = useState<UploadResultState | null>(null)
@@ -228,6 +229,29 @@ export default function UploadPage() {
           <p className="mt-3 text-xs text-muted-foreground">
             Accepts .xlsx and .xls files
           </p>
+
+          <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
+            <span>or</span>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={(e) => {
+                e.stopPropagation()
+                loadSampleData(sampleData)
+                setUploadResult({
+                  taskCount: sampleData.tasks.length,
+                  warnings: [],
+                  projectBreakdown: {
+                    ICDS: sampleData.tasks.filter((t) => t.project === "ICDS").length,
+                    SMC: sampleData.tasks.filter((t) => t.project === "SMC").length,
+                  },
+                })
+              }}
+            >
+              <Database className="mr-1.5 h-3.5 w-3.5" />
+              Load Sample Data
+            </Button>
+          </div>
         </div>
       ) : (
         /* Upload Result */

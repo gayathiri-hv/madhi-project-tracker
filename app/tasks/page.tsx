@@ -232,7 +232,7 @@ export default function TasksPage() {
         <Upload className="h-12 w-12 text-muted-foreground" />
         <h2 className="text-xl font-semibold">No data uploaded yet</h2>
         <p className="text-sm text-muted-foreground">
-          Upload an Excel file to see your task list here.
+          Upload an Excel file or load sample data to get started.
         </p>
         <Link
           href="/upload"

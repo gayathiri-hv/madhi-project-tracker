@@ -25,7 +25,7 @@ export default function DashboardPage() {
         <Upload className="h-12 w-12 text-muted-foreground" />
         <h2 className="text-xl font-semibold">No data uploaded yet</h2>
         <p className="text-sm text-muted-foreground">
-          Upload an Excel file to get started with your project dashboard.
+          Upload an Excel file or load sample data to get started.
         </p>
         <Link
           href="/upload"
