@@ -94,7 +94,7 @@ export default function DashboardPage() {
             <CardTitle>Project Progress</CardTitle>
           </CardHeader>
           <CardContent>
-            <ProgressRings allTasks={data.tasks} />
+            <ProgressRings allTasks={filteredTasks} />
           </CardContent>
         </Card>
       </div>

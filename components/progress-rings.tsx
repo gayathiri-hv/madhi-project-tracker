@@ -51,6 +51,9 @@ export function ProgressRings({ allTasks }: ProgressRingsProps) {
   const icdsPct = getCompletionPct(icdsTasks)
   const smcPct = getCompletionPct(smcTasks)
 
+  const hasIcds = icdsTasks.length > 0
+  const hasSmc = smcTasks.length > 0
+
   if (allTasks.length === 0) {
     return (
       <div className="flex h-64 items-center justify-center text-sm text-muted-foreground">
@@ -61,8 +64,8 @@ export function ProgressRings({ allTasks }: ProgressRingsProps) {
 
   return (
     <div className="flex items-center justify-around py-4">
-      <RingChart label="ICDS Completion" pct={icdsPct} />
-      <RingChart label="SMC Completion" pct={smcPct} />
+      {hasIcds && <RingChart label="ICDS Completion" pct={icdsPct} />}
+      {hasSmc && <RingChart label="SMC Completion" pct={smcPct} />}
     </div>
   )
 }

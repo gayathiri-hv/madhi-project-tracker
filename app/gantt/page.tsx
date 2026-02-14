@@ -12,6 +12,7 @@ import {
   GanttBar,
 } from "@/lib/gantt-utils"
 import { Button } from "@/components/ui/button"
+import { Upload } from "lucide-react"
 
 const ROW_HEIGHT = 40
 const HEADER_HEIGHT = 48
@@ -81,15 +82,19 @@ export default function GanttPage() {
   // Empty state
   if (!data) {
     return (
-      <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-        <h1 className="text-2xl font-bold">Gantt Chart</h1>
-        <p className="text-muted-foreground">
-          No data uploaded yet.{" "}
-          <Link href="/upload" className="underline" style={{ color: YELLOW }}>
-            Upload a file or load sample data
-          </Link>{" "}
-          to get started.
+      <div className="flex h-[60vh] flex-col items-center justify-center gap-4 text-center">
+        <Upload className="h-12 w-12 text-muted-foreground" />
+        <h2 className="text-xl font-semibold">No data uploaded yet</h2>
+        <p className="text-sm text-muted-foreground">
+          Upload an Excel file or load sample data to get started.
         </p>
+        <Link
+          href="/upload"
+          className="mt-2 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white"
+          style={{ backgroundColor: "#030213" }}
+        >
+          Go to Upload
+        </Link>
       </div>
     )
   }
